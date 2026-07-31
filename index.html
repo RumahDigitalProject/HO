@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rumah Digital Project</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            max-width: 100vw;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* --- PENGATURAN SLIDER BACKGROUND --- */
+        .hero-container {
+            /* Link Gambar: Ganti dengan link gambar galerimu nanti */
+            --img1: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop'); 
+            --img2: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop');
+            --img3: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop');
+
+            position: relative;
+            width: 100%;
+            max-width: 28rem;
+            height: 180px; 
+            border-radius: 0 0 1.5rem 1.5rem;
+            overflow: hidden;
+        }
+
+        /* Pembungkus yang akan bergeser */
+        .slider-wrapper {
+            display: flex;
+            width: 400%; /* Lebar 400% karena kita pakai 4 frame (3 gambar + 1 duplikat agar looping mulus) */
+            height: 100%;
+            animation: slideLeft 24s infinite; /* 3 gambar x 8 detik = 24 detik */
+        }
+
+        /* Setiap Gambar Slide */
+        .slide {
+            width: 25%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Animasi Bergeser ke Kiri */
+        @keyframes slideLeft {
+            /* Gambar 1: Diam 7 detik, geser 1 detik */
+            0%, 29.16% { transform: translateX(0); }
+            /* Gambar 2: Diam 7 detik, geser 1 detik */
+            33.33%, 62.50% { transform: translateX(-25%); }
+            /* Gambar 3: Diam 7 detik, geser 1 detik */
+            66.66%, 95.83% { transform: translateX(-50%); }
+            /* Kembali ke Gambar 1 dengan mulus */
+            100% { transform: translateX(-75%); }
+        }
+
+        /* Teks Judul Tetap Statis di Atas Slider */
+        .hero-title {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #050505; 
+            font-weight: 800;
+            font-size: 1.8rem;
+            text-align: center;
+            text-shadow: 0 0 15px rgba(255,255,255,0.9), 0 0 5px rgba(255,255,255,1);
+            pointer-events: none; /* Agar klik tidak terhalang teks */
+            z-index: 10;
+        }
+
+        /* --- STYLING KARTU & MODAL --- */
+        .app-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.25rem;
+            transition: all 0.3s ease;
+        }
+        .app-card:hover { background: rgba(255, 255, 255, 0.06); transform: scale(0.98); }
+        
+        .modal-overlay {
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            opacity: 0; visibility: hidden; transition: all 0.3s;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#050505] text-white">
+
+    <!-- Area Header & Background Slider -->
+    <div class="w-full flex justify-center">
+        <div class="hero-container shadow-2xl">
+            <!-- Wrapper Slider -->
+            <div class="slider-wrapper">
+                <div class="slide" style="background-image: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), var(--img1)"></div>
+                <div class="slide" style="background-image: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), var(--img2)"></div>
+                <div class="slide" style="background-image: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), var(--img3)"></div>
+                <!-- Duplikat gambar 1 untuk looping animasi yang tidak terputus -->
+                <div class="slide" style="background-image: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), var(--img1)"></div>
+            </div>
+            <!-- Judul -->
+            <h1 class="hero-title">Rumah Digital Project</h1>
+        </div>
+    </div>
+
+    <!-- Menu Grid -->
+    <main class="w-full max-w-md mx-auto flex flex-col items-center mt-6 px-4 pb-8">
+        <div class="w-full grid grid-cols-2 gap-3 sm:gap-4">
+            
+            <!-- 1. Undangan Digital (Langsung Buka) -->
+            <a href="https://rumahdigitalproject.github.io/Katalog/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPNTY3MDY3MzQzMzUyNDI3AAGnkKi3VmjQDBgq9OU88fz6ahGN-7zGHfJ_WMEZAo6JTXYHwk9or6Kiic0fUxI_aem_gAHNvBzbEvxA7UTG3RVAUw" 
+               class="app-card p-4 flex flex-col items-center text-center block">
+                <div class="w-10 h-10 mb-3 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400">
+                    <i class="fa-solid fa-envelope-open-text text-lg"></i>
+                </div>
+                <h2 class="text-sm font-semibold">Undangan Digital</h2>
+            </a>
+
+            <!-- 2. DompetKu (Sandi via Pop-up) -->
+            <button onclick="openModal('https://rumahdigitalproject.github.io/LOJI-OUTDOOR/')" class="app-card p-4 flex flex-col items-center text-center w-full">
+                <div class="w-10 h-10 mb-3 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                    <i class="fa-solid fa-wallet text-lg"></i>
+                </div>
+                <h2 class="text-sm font-semibold">DompetKu</h2>
+            </button>
+
+            <!-- 3. ReturHub (Sandi via Pop-up) -->
+            <button onclick="openModal('https://rumahdigitalproject.github.io/Indomaret/')" class="app-card p-4 flex flex-col items-center text-center w-full">
+                <div class="w-10 h-10 mb-3 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-400">
+                    <i class="fa-solid fa-boxes-stacked text-lg"></i>
+                </div>
+                <h2 class="text-sm font-semibold">ReturHub</h2>
+            </button>
+
+            <!-- 4. Surat Lamaran (Langsung Buka - Sandi ada di dalam web-nya) -->
+            <a href="https://rumahdigitalproject.github.io/Surat-Lamaran/" class="app-card p-4 flex flex-col items-center text-center block w-full">
+                <div class="w-10 h-10 mb-3 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-400">
+                    <i class="fa-solid fa-file-signature text-lg"></i>
+                </div>
+                <h2 class="text-sm font-semibold">Surat Lamaran</h2>
+            </a>
+        </div>
+    </main>
+
+    <!-- Modal Pop-up Sandi (Sekarang cuma dipakai oleh DompetKu & ReturHub) -->
+    <div id="modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl transform scale-95 transition-transform">
+            <div class="flex items-center justify-center w-12 h-12 bg-red-100 text-red-500 rounded-full mx-auto mb-4">
+                <i class="fa-solid fa-lock text-xl"></i>
+            </div>
+            <h3 class="text-gray-900 font-bold text-center text-lg mb-1">Akses Terbatas</h3>
+            <p class="text-gray-500 text-center text-sm mb-5">Area ini bersifat rahasia. Masukkan sandi untuk melanjutkan.</p>
+            
+            <input type="password" id="passwordInput" placeholder="Ketik sandi..." 
+                   class="w-full p-3 rounded-xl border border-gray-200 text-gray-800 mb-2 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-center tracking-widest font-semibold bg-gray-50">
+            
+            <p id="errorMessage" class="text-red-500 text-center font-semibold text-xs mb-4 hidden">
+                <i class="fa-solid fa-circle-exclamation mr-1"></i> Sandi salah, silakan coba lagi!
+            </p>
+            
+            <div class="flex gap-3 mt-4">
+                <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 font-semibold transition-colors">Batal</button>
+                <button onclick="checkPassword()" class="flex-1 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white font-semibold shadow-lg shadow-red-500/30 transition-all">Masuk</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Logika -->
+    <script>
+        let targetUrl = "";
+        const correctPassword = "2Udr7j$*1";
+
+        function openModal(url) {
+            targetUrl = url;
+            document.getElementById('modal').classList.add('active');
+            document.getElementById('passwordInput').focus();
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.getElementById('errorMessage').classList.add('hidden');
+            document.getElementById('passwordInput').value = "";
+        }
+
+        document.getElementById("passwordInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                checkPassword();
+            }
+        });
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            if (input === correctPassword) {
+                window.location.href = targetUrl; // Langsung arahkan ke link target
+            } else {
+                const errorMsg = document.getElementById('errorMessage');
+                errorMsg.classList.remove('hidden');
+                
+                const modalBox = errorMsg.parentElement;
+                modalBox.classList.add('animate-pulse');
+                setTimeout(() => modalBox.classList.remove('animate-pulse'), 300);
+            }
+        }
+    </script>
+</body>
+</html>
+
